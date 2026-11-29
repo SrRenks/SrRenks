@@ -8,7 +8,7 @@
 <p align="center">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/SrRenks/SrRenks/cards/activity-dark.svg">
-  <img src="https://raw.githubusercontent.com/SrRenks/SrRenks/cards/activity-light.svg" alt="Contributions per day over the last two months">
+  <img src="https://raw.githubusercontent.com/SrRenks/SrRenks/cards/activity-light.svg" alt="Contribution activity over the last six months">
 </picture>
 </p>
 

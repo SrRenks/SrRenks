@@ -53,8 +53,10 @@ async function fetchDays(token, login, now = new Date()) {
   const weeks = body.data.user.contributionsCollection.contributionCalendar.weeks;
   const days = weeks.flatMap((w) => w.contributionDays).map((d) => ({ date: d.date, count: d.contributionCount }));
   if (days.length < 100) throw new Error(`expected a year of days, got ${days.length}`);
-  return days;
+  return weeks.map((w) => w.contributionDays.map((d) => ({ date: d.date, count: d.contributionCount })));
 }
+
+const flatten = (weeks) => weeks.flat();
 
 /** GitHub's four shades: the quartiles of the busiest day. Zero stays empty. */
 function shade(count, cuts) {
@@ -82,7 +84,7 @@ function monthLabels(days, x) {
   });
   return out
     .filter((label, n) => n === 0 || x(label.i) - x(out[n - 1].i) >= 36)
-    .map(({ i, month }) => `<text x="${x(i)}" y="0" class="muted">${MONTH_NAMES[month]}</text>`)
+    .map(({ i, month }) => `<text x="${x(i)}" y="-6" class="muted">${MONTH_NAMES[month]}</text>`)
     .join('');
 }
 
@@ -102,40 +104,56 @@ function style(theme, extra = '') {
 
 // ---------------------------------------------------------------- activity
 
-const A = { WIDTH: 830, DAYS: 62, BAR: 11, GAP: 2, CHART: 56, HEADER: 20, MONTHS: 16, FOOTER: 20 };
+// Squares, as GitHub draws them: a column a week, a row a day. The window follows
+// from the cell size, not the other way round, because square cells are what makes
+// the grid legible: two months across 830px would want 86px cells and a 600px
+// tall grid, so it shows the weeks that fit at a readable 24px.
+const A = { WIDTH: 830, CELL: 24, GAP: 4, GUTTER: 42, HEADER: 20, MONTHS: 18, FOOTER: 20 };
+A.STEP = A.CELL + A.GAP;
+const A_WEEKS = Math.floor((A.WIDTH - 2 * A.GUTTER + A.GAP) / A.STEP);
 
-function renderActivity(days, theme) {
-  const shown = days.slice(-A.DAYS);
-  const cuts = quartiles(shown);
-  const step = A.BAR + A.GAP;
-  const gridW = shown.length * step - A.GAP;
+function renderActivity(weeks, theme) {
+  const shown = weeks.slice(-A_WEEKS);
+  const cells = shown.flat();
+  const cuts = quartiles(cells);
+  const gridW = shown.length * A.STEP - A.GAP;
+  const gridH = 7 * A.STEP - A.GAP;
   const left = Math.round((A.WIDTH - gridW) / 2);
   const gridTop = A.HEADER + A.MONTHS;
-  const height = gridTop + A.CHART + A.FOOTER;
-  const max = Math.max(1, ...shown.map((d) => d.count));
-  const total = shown.reduce((n, d) => n + d.count, 0);
+  const height = gridTop + gridH + A.FOOTER;
+  const total = cells.reduce((n, d) => n + d.count, 0);
 
-  const bars = shown
-    .map((day, i) => {
-      const lv = shade(day.count, cuts);
-      const fill = lv < 0 ? theme.empty : theme.ramp[lv];
-      const h = day.count === 0 ? 2 : 4 + (day.count / max) * (A.CHART - 4);
-      return (
-        `<rect class="bar" x="${i * step}" y="${A.CHART - h}" width="${A.BAR}" height="${h}" rx="2" fill="${fill}" ` +
-        `style="animation-delay:${(i * 0.012).toFixed(2)}s"><title>${day.date}: ${day.count}</title></rect>`
-      );
-    })
+  const squares = shown
+    .map((days, w) =>
+      days
+        .map((day, d) => {
+          const lv = shade(day.count, cuts);
+          const fill = lv < 0 ? theme.empty : theme.ramp[lv];
+          return (
+            `<rect class="sq" x="${w * A.STEP}" y="${d * A.STEP}" width="${A.CELL}" height="${A.CELL}" rx="3" ` +
+            `fill="${fill}" style="animation-delay:${(w * 0.02).toFixed(2)}s">` +
+            `<title>${day.date}: ${day.count}</title></rect>`
+          );
+        })
+        .join(''),
+    )
     .join('');
 
-  const months = monthLabels(shown, (i) => i * step);
+  const months = monthLabels(shown.map((days) => days[0]), (i) => i * A.STEP);
+  const weekdays = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat']
+    .map((name, d) =>
+      d % 2 === 1
+        ? `<text x="-10" y="${d * A.STEP + A.CELL * 0.72}" text-anchor="end" class="muted">${name}</text>`
+        : '',
+    )
+    .join('');
 
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${A.WIDTH}" height="${height}" viewBox="0 0 ${A.WIDTH} ${height}" role="img" aria-labelledby="t">
-<title id="t">Contributions per day over the last two months</title>
-${style(theme)}
-<text x="20" y="12" class="cap">DAILY CONTRIBUTIONS</text>
-<g transform="translate(${left} ${A.HEADER + 12})">${months}</g>
-<g transform="translate(${left} ${gridTop})">${bars}</g>
-<text x="20" y="${height - 6}" class="foot">${total.toLocaleString('en-US')} contributions in the last two months</text>
+<title id="t">Contributions over the last ${Math.round((shown.length * 7) / 30.44)} months</title>
+${style(theme, '\n  .sq { transform-box: fill-box; transform-origin: center; animation: pop 0.45s ease-out both; }\n  @keyframes pop { from { opacity: 0; transform: scale(0.4); } }')}
+<text x="20" y="12" class="cap">CONTRIBUTIONS</text>
+<g transform="translate(${left} ${gridTop})">${months}${weekdays}${squares}</g>
+<text x="20" y="${height - 8}" class="foot">${total.toLocaleString('en-US')} contributions in the last ${Math.round((shown.length * 7) / 30.44)} months</text>
 </svg>
 `;
 }
@@ -206,9 +224,10 @@ const login = process.env.CARDS_USER;
 const out = process.env.CARDS_OUT;
 if (!token || !login || !out) throw new Error('set CARDS_TOKEN (or GITHUB_TOKEN), CARDS_USER and CARDS_OUT');
 
-const days = await fetchDays(token, login);
+const weeks = await fetchDays(token, login);
+const days = flatten(weeks);
 for (const [name, theme] of Object.entries(THEMES)) {
-  writeFileSync(join(out, `activity-${name}.svg`), renderActivity(days, theme));
+  writeFileSync(join(out, `activity-${name}.svg`), renderActivity(weeks, theme));
   writeFileSync(join(out, `streaks-${name}.svg`), renderStreaks(days, theme));
 }
 console.log(`panels: ${days.length} days, ${days.reduce((n, d) => n + d.count, 0)} contributions`);
