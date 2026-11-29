@@ -8,7 +8,7 @@
 <p align="center">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/SrRenks/SrRenks/cards/heatmap-dark.svg">
-  <img src="https://raw.githubusercontent.com/SrRenks/SrRenks/cards/heatmap-light.svg" width="830" alt="Contribution activity over the last year">
+  <img src="https://raw.githubusercontent.com/SrRenks/SrRenks/cards/heatmap-light.svg" alt="Contributions over the last two months">
 </picture>
 </p>
 
