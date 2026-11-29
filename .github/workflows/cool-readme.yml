@@ -22,6 +22,14 @@ jobs:
         with:
           token: ${{ secrets.CARDS_TOKEN }}
           output: ${{ runner.temp }}/cards
+      # The contribution calendar is not one of the action's cards, so it is drawn here and
+      # dropped in the same folder, which puts it on the same branch and the same schedule.
+      - name: Draw the contributions heatmap
+        env:
+          GITHUB_TOKEN: ${{ secrets.CARDS_TOKEN }}
+          HEATMAP_USER: ${{ github.repository_owner }}
+          HEATMAP_OUT: ${{ runner.temp }}/cards
+        run: node .github/scripts/heatmap.mjs
       # The cards live on their own branch, as a single commit replaced on each change, so they
       # don't add to the history of your main branch.
       - name: Publish the cards on the cards branch

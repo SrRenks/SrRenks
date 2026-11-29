@@ -3,8 +3,13 @@
 <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/SrRenks/SrRenks/cards/summary-dark.svg"><img src="https://raw.githubusercontent.com/SrRenks/SrRenks/cards/summary-light.svg" width="400" alt="Commits, pull requests and active days"></picture>
 <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/SrRenks/SrRenks/cards/languages-dark.svg"><img src="https://raw.githubusercontent.com/SrRenks/SrRenks/cards/languages-light.svg" width="400" alt="Most used languages"></picture>
 <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/SrRenks/SrRenks/cards/streaks-dark.svg"><img src="https://raw.githubusercontent.com/SrRenks/SrRenks/cards/streaks-light.svg" width="400" alt="Streaks"></picture>
-<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/SrRenks/SrRenks/cards/weekly-dark.svg"><img src="https://raw.githubusercontent.com/SrRenks/SrRenks/cards/weekly-light.svg" width="400" alt="Weekly rhythm"></picture>
-<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/SrRenks/SrRenks/cards/repos-dark.svg"><img src="https://raw.githubusercontent.com/SrRenks/SrRenks/cards/repos-light.svg" width="400" alt="Top repositories"></picture>
+</p>
+
+<p align="center">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/SrRenks/SrRenks/cards/heatmap-dark.svg">
+  <img src="https://raw.githubusercontent.com/SrRenks/SrRenks/cards/heatmap-light.svg" width="830" alt="Contribution activity over the last year">
+</picture>
 </p>
 
 ## Selected work
@@ -23,4 +28,6 @@ Most of what I ship is private, so the totals above count commits and pull reque
 <summary>About these cards</summary>
 
 They are generated every two hours by [github-cool-readme](https://github.com/pedrocatalao/github-cool-readme) and pushed to the `cards` branch, so they never add commits here. The settings are in [cool-readme.yml](https://github.com/SrRenks/SrRenks/blob/main/cool-readme.yml). Private repositories count toward the totals; their names stay out of the cards.
+
+The heatmap is drawn by [heatmap.mjs](https://github.com/SrRenks/SrRenks/blob/main/.github/scripts/heatmap.mjs) in this repository, from the same contributions API, because the template has no card for it.
 </details>

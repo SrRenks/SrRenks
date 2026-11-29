@@ -1,9 +1,9 @@
 # Settings for the README cards, see https://github.com/pedrocatalao/github-cool-readme
 user: SrRenks
 
-# The cards, in README order. "downloads" and "contributions" are the ones left out:
-# no releases anywhere, and no pull requests into other people's projects.
-show: [about, summary, languages, streaks, weekly, repos]
+# The cards, in README order. "weekly" is left out because the heatmap on the README
+# already shows the rhythm; "downloads" and "contributions" would both render empty.
+show: [about, summary, languages, streaks]
 
 count:
   private: true      # private work counts in the numbers, names never show
