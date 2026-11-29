@@ -1,9 +1,9 @@
 # Settings for the README cards, see https://github.com/pedrocatalao/github-cool-readme
 user: SrRenks
 
-# The cards, in README order. "weekly" is left out because the heatmap on the README
-# already shows the rhythm; "downloads" and "contributions" would both render empty.
-show: [about, summary, languages, streaks]
+# The cards the action draws. The streaks card is drawn by .github/scripts/panels.mjs
+# instead, because the action's own version squeezes the daily bars into a sliver.
+show: [about, summary, languages]
 
 count:
   private: true      # private work counts in the numbers, names never show

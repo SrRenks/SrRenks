@@ -22,14 +22,15 @@ jobs:
         with:
           token: ${{ secrets.CARDS_TOKEN }}
           output: ${{ runner.temp }}/cards
-      # The contribution calendar is not one of the action's cards, so it is drawn here and
-      # dropped in the same folder, which puts it on the same branch and the same schedule.
-      - name: Draw the contributions heatmap
+      # The daily activity strip and the streak card with its own bars are not the action's
+      # to draw, so they are made here and dropped in the same folder: same branch, same
+      # schedule.
+      - name: Draw the activity strip and the streak card
         env:
-          GITHUB_TOKEN: ${{ secrets.CARDS_TOKEN }}
-          HEATMAP_USER: ${{ github.repository_owner }}
-          HEATMAP_OUT: ${{ runner.temp }}/cards
-        run: node .github/scripts/heatmap.mjs
+          CARDS_TOKEN: ${{ secrets.CARDS_TOKEN }}
+          CARDS_USER: ${{ github.repository_owner }}
+          CARDS_OUT: ${{ runner.temp }}/cards
+        run: node .github/scripts/panels.mjs
       # The cards live on their own branch, as a single commit replaced on each change, so they
       # don't add to the history of your main branch.
       - name: Publish the cards on the cards branch
