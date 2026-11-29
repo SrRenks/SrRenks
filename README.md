@@ -32,15 +32,15 @@
 - [prometheus-ai](https://github.com/SrRenks/prometheus-ai): instructions, skills and reference docs for coding agents, shared by Claude Code, Codex, Gemini CLI, Cursor and dsh. Every rule cites its source.
 - [FionaPlugin](https://github.com/SrRenks/FionaPlugin): a Minecraft Paper plugin suite where the seasons follow the rules they claim to.
 - [zealium](https://github.com/SrRenks/zealium): Chromium remote control over the DevTools Protocol, injecting JS at runtime to stay ahead of bot detection.
-- [brbillcode](https://github.com/SrRenks/brbillcode), [senhasegura](https://github.com/SrRenks/senhasegura), [sapmanager](https://github.com/SrRenks/sapmanager): Python connectors for Brazilian boletos, password-vault APIs and SAP GUI scripting.
+- [brbillcode](https://github.com/SrRenks/brbillcode), [senhasegura](https://github.com/SrRenks/senhasegura), [sapmanager](https://github.com/SrRenks/sapmanager): Python libraries for Brazilian boletos, a password-vault API and SAP GUI scripting.
 - reddoted: a Nothing-inspired desktop for Hyprland and Quickshell. It stays private, and it is where most of the QML comes from.
 
 ## Elsewhere
 
-Most of what I ship is private, so the totals above count work you cannot click on. What is public sits in the ten repositories below.
+Most of what I ship is private, so the totals above count commits and pull requests in repositories you cannot open. The public side is under [Selected work](#selected-work).
 
 <details>
 <summary>About these cards</summary>
 
-They are generated every two hours by [github-cool-readme](https://github.com/pedrocatalao/github-cool-readme) and pushed to the `cards` branch, so they never add commits here. The settings are in [cool-readme.yml](https://github.com/SrRenks/SrRenks/blob/main/cool-readme.yml). Private repositories count toward the totals; their names never appear.
+They are generated every two hours by [github-cool-readme](https://github.com/pedrocatalao/github-cool-readme) and pushed to the `cards` branch, so they never add commits here. The settings are in [cool-readme.yml](https://github.com/SrRenks/SrRenks/blob/main/cool-readme.yml). Private repositories count toward the totals; their names stay out of the cards.
 </details>
