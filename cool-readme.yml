@@ -1,0 +1,31 @@
+# Settings for the README cards, see https://github.com/pedrocatalao/github-cool-readme
+user: SrRenks
+
+# The cards, in README order. Add "repos" or "downloads" to show them too.
+show: [about, summary, languages, streaks, weekly]
+
+count:
+  private: true      # private work counts in the numbers, names never show
+  orgs: true
+
+look:
+  style: dotmatrix
+  color: cyan
+
+cards:
+  about:
+    headline: "Hi, I'm *Ricardo*"
+    lines:
+      - "I write Python, Java and TypeScript for the unglamorous problems:"
+      - "payments, enterprise systems, and agent tooling that has to hold."
+    facts:
+      Location: Brazil
+      Stack: Python, Java, TypeScript
+      Focus: Security tooling and agents
+  languages:
+    count: 6
+    # reddoted is a Hyprland/Quickshell desktop theme: QML, Lua, GLSL and CSS make it
+    # 46% of everything I write, which says nothing about the code I actually ship.
+    # Set it back to 1 to count it.
+    repos:
+      reddoted: 0
