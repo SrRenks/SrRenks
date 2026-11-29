@@ -15,7 +15,10 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v7
-      - uses: pedrocatalao/github-cool-readme@v1
+      # Pinned to the commit behind v1.10.0: the step below hands it CARDS_TOKEN, which can read
+      # every private repo, so a moving tag is not worth the convenience. Bump the SHA and this
+      # comment together when you want a newer release.
+      - uses: pedrocatalao/github-cool-readme@0052bac4cc68359cdbb4a3b7c65c9498d18cb5dd # v1.10.0
         with:
           token: ${{ secrets.CARDS_TOKEN }}
           output: ${{ runner.temp }}/cards
@@ -23,7 +26,7 @@ jobs:
       # don't add to the history of your main branch.
       - name: Publish the cards on the cards branch
         run: |
-          # With "cards: []" in cool-readme.yml the cards are off, and there's nothing to publish.
+          # With "show: []" in cool-readme.yml the cards are off, and there's nothing to publish.
           if ! ls "$RUNNER_TEMP"/cards/*.svg >/dev/null 2>&1; then echo "No cards: they're off"; exit 0; fi
           git fetch --quiet --depth 1 origin cards:refs/remotes/origin/cards 2>/dev/null || true # not there on the first run
           git switch --quiet --orphan cards
