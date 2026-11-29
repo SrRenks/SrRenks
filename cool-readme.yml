@@ -14,16 +14,15 @@ look:
 
 cards:
   about:
-    # The classic card shows 4 rows under the headline. Three lines and one fact fill
-    # them exactly; a fourth line makes the lines scroll and the facts rotate in and out,
-    # which reads as a broken card at a glance.
+    # The classic card shows 4 rows under the headline, nothing more. Four lines fit
+    # exactly, or three lines and one fact. Past that the lines scroll and the facts
+    # rotate in and out, which reads as a broken card at a glance.
     headline: "Hi, I'm *Ricardo*"
     lines:
-      - "I write Python, Java and TypeScript."
-      - "Payments, SAP and agent tooling."
-      - "Everything else stays private."
-    facts:
-      Currently: prometheus-ai
+      - "Senior Software Engineer."
+      - "Python, Rust and Linux."
+      - "Backend and distributed systems."
+      - "Shipping to production since 2022."
   languages:
     count: 6
     # reddoted is a Hyprland/Quickshell desktop theme: QML, Lua, GLSL and CSS make it
