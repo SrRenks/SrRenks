@@ -9,17 +9,18 @@ import { join } from 'node:path';
 
 const API = 'https://api.github.com/graphql';
 
-// The window: the last N weeks, newest at the right. Nine fills about two months.
-// Everything below is sized from these, so widening the window widens the panel.
-const WEEKS_SHOWN = 9;
-const CELL = 22;
+// The panel spans the README's content width, so the week count follows from the cell
+// size instead of the other way round: square cells at a readable 24px only fit about
+// half a year across 830px. Two months would need 86px cells and a 600px tall grid.
+const WIDTH = 830;
+const CELL = 24;
 const GAP = 4;
 const STEP = CELL + GAP;
-const PAD = 14;
 const GUTTER = 42; // weekday labels, left of the grid
 const HEADER = 20;
 const MONTHS = 18;
 const FOOTER = 20;
+const WEEKS_SHOWN = Math.floor((WIDTH - 2 * GUTTER + GAP) / STEP);
 
 const FONT = "-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif";
 
@@ -119,16 +120,18 @@ function render(weeks, theme) {
   const total = weeks.flat().reduce((n, d) => n + d.count, 0);
   const gridW = weeks.length * STEP - GAP;
   const gridH = 7 * STEP - GAP;
-  const width = GUTTER + gridW + PAD;
+  const width = WIDTH;
   const height = HEADER + MONTHS + gridH + FOOTER;
   const gridTop = HEADER + MONTHS;
+  const gridLeft = Math.round((width - gridW) / 2);
   const months = monthLabels(weeks)
     .map(({ week, label }) => `<text x="${week * STEP}" y="-6" class="muted">${label}</text>`)
     .join('');
   const weekdays = WEEKDAYS.map((name, d) =>
     d % 2 === 1 ? `<text x="-8" y="${d * STEP + CELL * 0.72}" text-anchor="end" class="muted">${name}</text>` : '',
   ).join('');
-  const footer = `${total.toLocaleString('en-US')} contributions in the last two months`;
+  const monthSpan = Math.max(1, Math.round((weeks.length * 7) / 30.44));
+  const footer = `${total.toLocaleString('en-US')} contributions in the last ${monthSpan} months`;
 
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img" aria-labelledby="t">
 <title id="t">Contributions: ${footer}</title>
@@ -141,9 +144,9 @@ function render(weeks, theme) {
   @keyframes c { from { opacity: 0; } }
   @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
 </style>
-<text x="2" y="12" class="cap">CONTRIBUTIONS</text>
-<g transform="translate(${GUTTER} ${gridTop})">${months}${weekdays}${cells(weeks, theme, cuts)}</g>
-<text x="0" y="${height - 4}" class="foot">${footer}</text>
+<text x="20" y="12" class="cap">CONTRIBUTIONS</text>
+<g transform="translate(${gridLeft} ${gridTop})">${months}${weekdays}${cells(weeks, theme, cuts)}</g>
+<text x="20" y="${height - 8}" class="foot">${footer}</text>
 </svg>
 `;
 }
