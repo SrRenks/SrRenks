@@ -1,30 +1,10 @@
 <p align="center">
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/SrRenks/SrRenks/cards/about-dark.svg">
-  <img src="https://raw.githubusercontent.com/SrRenks/SrRenks/cards/about-light.svg" width="400" alt="About Ricardo">
-</picture>
-</p>
-
-<p align="center">
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/SrRenks/SrRenks/cards/summary-dark.svg">
-  <img src="https://raw.githubusercontent.com/SrRenks/SrRenks/cards/summary-light.svg" width="400" alt="Commits, pull requests and active days">
-</picture>
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/SrRenks/SrRenks/cards/languages-dark.svg">
-  <img src="https://raw.githubusercontent.com/SrRenks/SrRenks/cards/languages-light.svg" width="400" alt="Most used languages">
-</picture>
-</p>
-
-<p align="center">
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/SrRenks/SrRenks/cards/streaks-dark.svg">
-  <img src="https://raw.githubusercontent.com/SrRenks/SrRenks/cards/streaks-light.svg" width="400" alt="Streaks">
-</picture>
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/SrRenks/SrRenks/cards/weekly-dark.svg">
-  <img src="https://raw.githubusercontent.com/SrRenks/SrRenks/cards/weekly-light.svg" width="400" alt="Weekly rhythm">
-</picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/SrRenks/SrRenks/cards/about-dark.svg"><img src="https://raw.githubusercontent.com/SrRenks/SrRenks/cards/about-light.svg" width="400" alt="About Ricardo"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/SrRenks/SrRenks/cards/summary-dark.svg"><img src="https://raw.githubusercontent.com/SrRenks/SrRenks/cards/summary-light.svg" width="400" alt="Commits, pull requests and active days"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/SrRenks/SrRenks/cards/languages-dark.svg"><img src="https://raw.githubusercontent.com/SrRenks/SrRenks/cards/languages-light.svg" width="400" alt="Most used languages"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/SrRenks/SrRenks/cards/streaks-dark.svg"><img src="https://raw.githubusercontent.com/SrRenks/SrRenks/cards/streaks-light.svg" width="400" alt="Streaks"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/SrRenks/SrRenks/cards/weekly-dark.svg"><img src="https://raw.githubusercontent.com/SrRenks/SrRenks/cards/weekly-light.svg" width="400" alt="Weekly rhythm"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/SrRenks/SrRenks/cards/repos-dark.svg"><img src="https://raw.githubusercontent.com/SrRenks/SrRenks/cards/repos-light.svg" width="400" alt="Top repositories"></picture>
 </p>
 
 ## Selected work
