@@ -15,7 +15,7 @@
 ## Selected work
 
 - [rusbguard-tui](https://github.com/SrRenks/rusbguard-tui): a Rust TUI for USBGuard over D-Bus, with interactive USB topology, guarded device actions and fail-closed security.
-- [zealium](https://github.com/SrRenks/zealium): Chromium remote control over the DevTools Protocol, injecting JS at runtime to stay ahead of bot detection.
+- [zealium](https://github.com/SrRenks/zealium): a Linux-first Chrome automation engine using CDP over pipes, with machine- and geography-aware identity resolution, coherence checks, proxy tunneling, browser observability and checkpointed task execution.
 - [dreamstone](https://github.com/SrRenks/dreamstone): a secure hybrid RSA + AES encryption library with a CLI.
 - [FionaPlugin](https://github.com/SrRenks/FionaPlugin): a Minecraft Paper plugin suite where the seasons follow the rules they claim to.
 - [prometheus-ai](https://github.com/SrRenks/prometheus-ai): instructions, skills and reference docs for coding agents, shared by Claude Code, Codex, Gemini CLI, Cursor and dsh. Every rule cites its source.
