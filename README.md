@@ -14,11 +14,11 @@
 
 ## Selected work
 
-- [prometheus-ai](https://github.com/SrRenks/prometheus-ai): instructions, skills and reference docs for coding agents, shared by Claude Code, Codex, Gemini CLI, Cursor and dsh. Every rule cites its source.
-- [FionaPlugin](https://github.com/SrRenks/FionaPlugin): a Minecraft Paper plugin suite where the seasons follow the rules they claim to.
+- [rusbguard-tui](https://github.com/SrRenks/rusbguard-tui): a Rust TUI for USBGuard over D-Bus, with interactive USB topology, guarded device actions and fail-closed security.
 - [zealium](https://github.com/SrRenks/zealium): Chromium remote control over the DevTools Protocol, injecting JS at runtime to stay ahead of bot detection.
-- [brbillcode](https://github.com/SrRenks/brbillcode), [senhasegura](https://github.com/SrRenks/senhasegura), [sapmanager](https://github.com/SrRenks/sapmanager): Python libraries for Brazilian boletos, a password-vault API and SAP GUI scripting.
-- reddoted: a Nothing-inspired desktop for Hyprland and Quickshell. It stays private, and it is where most of the QML comes from.
+- [dreamstone](https://github.com/SrRenks/dreamstone): a secure hybrid RSA + AES encryption library with a CLI.
+- [FionaPlugin](https://github.com/SrRenks/FionaPlugin): a Minecraft Paper plugin suite where the seasons follow the rules they claim to.
+- [prometheus-ai](https://github.com/SrRenks/prometheus-ai): instructions, skills and reference docs for coding agents, shared by Claude Code, Codex, Gemini CLI, Cursor and dsh. Every rule cites its source.
 
 ## Elsewhere
 
